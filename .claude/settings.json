@@ -12,13 +12,7 @@
             "denyRead": [
                 "~/.ssh",
                 "~/.gnupg/private-keys-v1.d",
-                "~/.kube",
-                "./_out",
-                "./build",
-                "./kubeconfig",
-                "./talos/secrets.yaml",
-                "./**/*.agekey",
-                "./**/*.dec.yaml"
+                "~/.kube"
             ],
             "denyWrite": ["./.claude/access"]
         }
@@ -28,12 +22,6 @@
             "Read(~/.ssh/**)",
             "Read(~/.gnupg/private-keys-v1.d/**)",
             "Read(~/.kube/**)",
-            "Read(./_out/**)",
-            "Read(./build/**)",
-            "Read(./kubeconfig)",
-            "Read(./talos/secrets.yaml)",
-            "Read(./**/*.agekey)",
-            "Read(./**/*.dec.yaml)",
             "Edit(./.claude/access/**)",
             "Write(./.claude/access/**)",
             "Edit(./.claude/settings.json)",
