@@ -21,9 +21,6 @@ lohnen weder Speicher noch Spielstand dafür. Kommt eine Karte dazu, lässt er s
   `sight::BlocksSight`.
 - Wasser blockiert also nur die Bewegung. Auf der Karte liegen die drei Baumgruppen auf einer
   eigenen Ebene „Bäume“ mit `blocks_sight`.
-- Ebenen liegen 2 in z auseinander (`TiledMapLayerZOffset`, Standard wäre 100). So bleiben obere
-  Ebenen unter Items und Einheiten, und das y-Sortieren der Chunks (bis zu 1,5) mischt keine
-  Ebenen.
 
 ## Sichtmaske
 

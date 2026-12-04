@@ -10,11 +10,11 @@ Das Setting und die Hintergrundgeschichte stehen, die Handlung des Spiels noch n
 - **Die Verschmelzung:** Menschen und KI sind freiwillig zu neuen Wesen verschmolzen. Diese sind
   weder Mensch noch Maschine, sondern etwas Neues.
 - **Die Maschinenstadt ist die Hardware:** Die neuen Wesen leben in einer virtuellen Welt. Was
-  draußen industriell und lebensfeindlich aussieht, etwa wie die Maschinenstadt in Matrix 3, ist ihr
-  Rechenzentrum, mit Kühlung und Energie. Matrix 3 liefert nur die Stimmung, übernommen wird
-  nichts direkt.
+  draußen industriell und lebensfeindlich aussieht, ist ihr Rechenzentrum, mit Kühlung und Energie.
 - **Die Maschinen draußen** sind Werkzeuge der neuen Wesen, etwa für Wartung, Abbau und Schutz der
   Hardware, ohne eigene Absicht. Gegen echte Menschen setzen die neuen Wesen sie gezielt ein.
+- **Keine Brunnen:** Die Brunnen stammen nur aus dem Platzhalter-Tileset und gehören nicht zur
+  Story.
 - **Randnotiz:** In der virtuellen Welt ist die Zeit selbst virtuell und lässt sich verlangsamen
   oder beschleunigen. Für die Story spielt das keine Rolle, es kann in Hintergrundtexten vorkommen.
 
@@ -36,13 +36,13 @@ neuen Wesen voraushat.
 
 - **Spieler:** Ein echter Mensch, der sich nicht hat verschmelzen lassen.
 - **Welt:** Gemischt: überwucherte Städte und Natur zwischen den Zonen der Maschinen.
-- **Gegner:** Vor allem Maschinen. Kleine wie Drohnen oder Insektenroboter greifen als Schwarm an
-  ([schwarm.md](schwarm.md)), große schwere Maschinen holen sichtbar aus und schlagen hart zu.
-  Dazu wenige einzelne Menschen.
+- **Gegner:** Vor allem Maschinen, kleine wie Drohnen oder Insektenroboter als Schwarm und große
+  schwere. Dazu wenige einzelne Menschen.
 
 ## Einflüsse
 
-- Die Maschinenstadt in Matrix 3, als Bild für die Maschinenzonen.
+- Die Maschinenstadt in Matrix 3, nur als Stimmung für die Maschinenzonen; übernommen wird nichts
+  direkt.
 - *Life 3.0* von Max Tegmark: Bewusstseine, die in einer virtuellen Welt leben, deren Zeit sich
   verstellen lässt.
 - Musks Aussagen zu Brain-Machine-Interfaces (Neuralink): Der Mensch müsse mit der KI verschmelzen,

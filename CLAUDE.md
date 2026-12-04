@@ -33,10 +33,12 @@ Open work is collected in `TODO.md`; remove entries once they are done.
 
 ## Architecture
 
-- `src/main.rs` builds the `App`: window/image settings, FPS overlay, Tiled + Avian plugins (with `Gravity::ZERO`, top-down; physics runs at Bevy's fixed 64 Hz and interpolates all bodies' `Transform`s in between, so code reading `Transform` sees positions up to one step behind the physics), and the game object plugins. `startup` spawns the camera, the player, and the `TiledWorld`.
+- `src/main.rs` builds the `App`: window/image settings, FPS overlay, Tiled + Avian plugins (with `Gravity::ZERO`, top-down), and the game object plugins. `startup` spawns the camera, the player, and the `TiledWorld`.
 - `src/objects/` holds one module per game object. Each module defines a marker `Component`, its systems, and a `pub struct Plugin` that registers them. New objects follow this pattern and get added to the plugin tuple in `main.rs`.
 
 The details of each area are in `docs/architecture/`; read the area's file before changing it. The German concept docs in `docs/` explain the design behind it.
+
+Each piece of information lives in one place, this file included. Docs don't repeat what another doc says, not even as a summary next to a link, and only link to it where the reader needs it to follow along. When a concept is implemented, its details move to the architecture doc instead of being kept twice.
 
 | Area | Code | Details | Concept |
 |---|---|---|---|
@@ -54,6 +56,7 @@ The details of each area are in `docs/architecture/`; read the area's file befor
 | Settings, performance measuring | `src/settings.rs`, `src/perf.rs` | `settings.md` | |
 | Benchmarks | `benches/` | `benchmarks.md` | |
 | Debug keys and HUD dev tools | | `debug.md` | |
+| Story and setting | | | `story.md` |
 
 ### Rules across areas
 

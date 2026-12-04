@@ -189,5 +189,5 @@ Drei Plugins, damit die Tests ohne Asset-System und Eingabe auskommen:
 
 ## Danach
 
-- Gewicht als Masse des Spielers. Überladung macht auch langsamer (siehe [ideen.md](ideen/ideen.md)).
+- Gewicht als Masse des Spielers (siehe „Inventar“ in [ideen.md](ideen/ideen.md)).
 - Gegner-Drops mit Loot-Tabellen.

@@ -39,7 +39,7 @@
   - das Flowfield-Fenster bis zum Rand seiner äußersten Zelle plus größte Clearance
     (`flowfield::REACH`, derzeit 340 px), sonst fehlen am Rand des Fensters Hindernisse,
   - das Fenster der Sicht (`sight::REACH`, kleiner),
-  - später den Deaktivierungs-Radius aus [ideen.md](ideen/ideen.md).
+  - später den Deaktivierungs-Radius.
 - `world::update_streaming` setzt `TiledWorldStreaming` auf das Maximum aus diesen Werten, wenn es
   sich ändert, also mit Fenstergröße und Zoom.
 
@@ -94,10 +94,8 @@ sie durch die fehlenden Kollider.
   Karte steht. Dafür reichen die Rechtecke der geladenen Karten, mit etwas Puffer am Rand
   (`UNLOAD_MARGIN`, 16 px), sonst flackern Gegner an der Grenze.
 - Steht er auf keiner, wird er despawnt. Gegner werden nicht gespeichert.
-- Feste Gegner aus Tiled-Objekten (gibt es noch nicht, siehe [spawnen.md](spawnen.md)) entstehen
-  beim Laden ihrer Karte neu. Läuft einer in eine andere
-  geladene Karte und wird seine eigene neu geladen, darf er nicht doppelt entstehen: vor dem
-  Spawnen per Gruppen- und Objekt-ID prüfen, ob er noch lebt.
+- Feste Gegner aus Tiled-Objekten (gibt es noch nicht) entstehen beim Laden ihrer Karte neu, siehe
+  [spawnen.md](spawnen.md).
 - Alternative: nur beim Entladen einer Karte die Gegner in ihrem Rechteck prüfen.
 - Verworfen: Gegner als Kinder der Karte. Läuft ein Gegner in eine andere Karte, gehört er noch zur
   alten und verschwindet mit ihr, außer man hängt ihn bei jedem Kartenwechsel um.

@@ -23,16 +23,20 @@ Sicht (`src/spawning/`). Director, feste Populationen und Wellen fehlen noch.
 
 ## Schlafen und Aufwachen
 
-Die Radien um den Spieler aus [ideen.md](ideen/ideen.md):
+Drei Radien um den Spieler, ineinander: Sichtweite (200 px), Flowfield-Radius (320 px) und
+Deaktivierungs-Radius (400 px).
 
 - Ein schlafender Gegner (`enemy::Asleep`) steht still, greift nicht an und zählt nicht fürs
   Flowfield. Getroffen und geschubst werden kann er.
 - Er wacht auf, sobald der Spieler einen Teil von ihm sieht (`Sight::sees` mit seinem Radius), also
   über die Sichtlinie, nicht über den Abstand allein. Hinter einer Wand bleibt er liegen, so lassen
   sich Gebiete umgehen.
-- Ein wacher Gegner schläft ein, wo er steht, sobald er weiter als `DEACTIVATION_RADIUS` (400 px)
-  vom Spieler entfernt ist. Zwischen Flowfield-Radius (320 px) und diesem Radius läuft er direkt auf
-  den Spieler zu, wie jeder Gegner ohne Feld.
+- Ein wacher Gegner schläft ein, wo er steht, sobald er weiter als `DEACTIVATION_RADIUS` vom
+  Spieler entfernt ist. Der Abstand zur Sichtweite verhindert, dass Gegner an der Grenze ständig
+  zwischen wach und schlafend wechseln. Zwischen Flowfield-Radius und diesem Radius läuft er direkt
+  auf den Spieler zu, wie jeder Gegner ohne Feld.
+- Der Flowfield-Radius ist etwas größer als die Sichtweite, damit verfolgende Gegner und Gegner aus
+  Hinterhalten knapp außerhalb der Sicht noch einen Weg haben.
 - Gegner aus Hinterhalten und vom Ort außer Sicht spawnen wach, sie sollen ja angreifen.
 
 ## Hinterhalte
@@ -58,9 +62,8 @@ Die Radien um den Spieler aus [ideen.md](ideen/ideen.md):
 - Die Laufdistanz gibt es nur innerhalb des Flowfield-Radius. Spawnpunkte außerhalb werden
   übersprungen, deshalb gehören sie in diesen Radius um die Trigger-Zone.
 - Trigger-Zonen werden zu Sensoren mit `AmbushTrigger`. Ausgelöst wird, sobald eine ungelöste Zone
-  den Spieler berührt, abgefragt im Kontaktgraphen von Avian. `CollisionStart` kommt für Tiled-Kollider
-  nicht an, da Avian `CollisionEventsEnabled` nur beim Hinzufügen des Kolliders liest und der
-  Observer es erst danach einfügt (das betrifft auch den Brunnen).
+  den Spieler berührt, abgefragt im Kontaktgraphen von Avian, da `CollisionStart` für Tiled-Kollider
+  nicht ankommt.
 - Spawnpunkte haben keinen Kollider. Sie bekommen `SpawnPoint` im Observer auf `ObjectCreated`,
   nicht auf `ColliderCreated`.
 - Testkarte: „Hinterhalt Brücke“ auf `map_east.tmx` am Ende der Landbrücke, mit Spawnpunkten
@@ -68,8 +71,8 @@ Die Radien um den Spieler aus [ideen.md](ideen/ideen.md):
 
 ## Director (wie Left 4 Dead)
 
-Ein allgemeines Werkzeug, unabhängig von Brunnen oder anderen Story-Elementen. Er kennt nur seine
-Parameter, wer sie setzt, ist ihm egal.
+Ein allgemeines Werkzeug, unabhängig von Story-Elementen. Er kennt nur seine Parameter, wer sie
+setzt, ist ihm egal.
 
 - **Intensität:** Steigt, wenn der Spieler Schaden nimmt, Gegner nah sind oder in der Nähe Gegner
   sterben. Sie fällt langsam wieder ab.
@@ -81,14 +84,12 @@ Parameter, wer sie setzt, ist ihm egal.
   Gegnerarten. Ein Budget von null schaltet ihn aus.
 - **Woher die Parameter kommen:** aus Zonen in Tiled (Properties an der Zone, wie `level`), in denen
   der Spieler gerade steht, und aus Modifikatoren im Code, die sie verrechnen. Beispiele: Nacht
-  und Gebiets-Level erhöhen das Budget, eine Schutzzone setzt es auf null. Ein aktiver Brunnen wäre
-  so eine Schutzzone, ein inaktiver eine Zone mit hohem Budget.
+  und Gebiets-Level erhöhen das Budget, eine Schutzzone setzt es auf null.
 
 ## Feste Populationen und Gegner
 
 - Jedes Gebiet hat eine feste Menge Gegner, die von Anfang an auf der Karte stehen und schlafen,
-  bis der Spieler in die Sichtweite kommt (siehe „Radien um den Spieler“ in
-  [ideen.md](ideen/ideen.md)).
+  bis der Spieler sie sieht.
 - Getötete bleiben tot, oder das Gebiet füllt sich nach einer Weile wieder auf.
 - Vorhersehbar: Erkunden lohnt sich, und der Spieler kann Gebiete meiden oder säubern.
 
@@ -101,12 +102,11 @@ Parameter, wer sie setzt, ist ihm egal.
   lebender kommt nach dem Entladen seiner Karte im Tiled-Stand zurück, mit Position und Leben aus
   Tiled.
 - Läuft ein fester Gegner in eine andere Karte und wird seine eigene neu geladen, darf er nicht
-  doppelt entstehen. Vor dem Spawnen per Gruppen- und Objekt-ID prüfen, ob er noch lebt (siehe
-  [welt.md](welt.md)).
+  doppelt entstehen. Vor dem Spawnen per Gruppen- und Objekt-ID prüfen, ob er noch lebt.
 
 ## Wellen
 
-- Für Ereignisse wie das Verteidigen eines Brunnens oder die Nacht.
+- Für Ereignisse wie die Nacht oder das Verteidigen eines Ortes.
 - Ein Budget pro Welle, Pausen dazwischen. Die Gegner einer Welle versetzt spawnen, gern in
   Gruppen.
 
@@ -142,13 +142,11 @@ genutzt.
   Gegner der Population schläft ein und bleibt, wo er ist. Ein Gegner des Directors wird recycelt
   und geht zurück ins Budget.
 - Die Mischung pro Gebiet als Property an der Gebiets-Zone (wie `level`). Beispiele: ein Wald mit
-  einer Wolfs-Population und ruhigem Director, das Gebiet um einen verfluchten Brunnen mit
-  aggressivem Director und Hinterhalten.
+  einer Wolfs-Population und ruhigem Director, ein umkämpftes Gebiet mit aggressivem
+  Director und Hinterhalten.
 
 ## Verhalten
 
-- Angriffs-Tokens, damit nur wenige Gegner gleichzeitig angreifen und der Rest wartet oder den
-  Spieler umkreist (siehe [schwarm.md](schwarm.md)).
 - Reize wie Lärm locken Gegner an.
 
 ## Code
@@ -169,6 +167,5 @@ genutzt.
   Nähe. Ob das so gewollt ist oder etwas Zufall dazu soll, muss sich beim Ausprobieren zeigen.
 - **Quelle merken:** Noch merkt sich kein Gegner seine Quelle. Alle schlafen beim Zurückfallen ein,
   auch die aus Hinterhalten. Mit dem Director braucht es die Quelle fürs Recyceln.
-- **Nachts:** Wo nachts gespawnt werden darf, hängt davon ab, ob der Spieler beleuchtete Bereiche
-  außerhalb seiner Sicht sieht und ob ein Gegner im Dunkeln als sichtbar zählt (siehe „Licht und
-  Sicht“ in [ideen.md](ideen/ideen.md)).
+- **Nachts:** Wo nachts gespawnt werden darf, hängt an der offenen Frage „Licht und Sicht“ in
+  [ideen.md](ideen/ideen.md).

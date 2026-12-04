@@ -71,8 +71,6 @@ So weicht er seitlich aus, und der nächste Anlauf kommt aus einer neuen Richtun
 
 ## Angriffs-Tokens
 
-Die Idee aus „Verhalten“ in [spawnen.md](spawnen.md):
-
 - Ressource `AttackTokens` pro Ziel (vorerst nur der Spieler) mit einer Obergrenze `MAX_TOKENS`.
 - Nur ein Gegner in `Circle` mit Token darf nach `Approach`. Wer schon am längsten kreist, kommt
   zuerst dran, damit niemand ewig wartet.
@@ -156,7 +154,7 @@ Das kommt in ein eigenes Konzept. Gemeinsam ist beiden nur die Ressource `Attack
 - **Angriff des Spielers:** Der Spieler schlägt noch automatisch alle 0,5 s zu und reicht weiter
   als ein kleiner Gegner, trifft einen anlaufenden Gegner also fast immer zuerst und bricht den
   Anlauf ab. „Gutes Timing“ gibt es erst mit einem Angriff per Eingabe.
-- **Tokens bei mehreren Zielen:** Später greifen Gegner vielleicht auch Begleiter oder Brunnen an.
+- **Tokens bei mehreren Zielen:** Später greifen Gegner vielleicht auch Begleiter oder Orte an.
   Dann braucht jedes Ziel eigene Tokens.
 - **Kreisen in engen Gängen:** Ohne Platz für einen Kreis stauen sich die Gegner. Erst beobachten.
 - **Rückzug sichtbar machen:** Vielleicht eine kurze Pose oder ein Laut, damit der Spieler merkt,

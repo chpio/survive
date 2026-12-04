@@ -2,7 +2,7 @@
 
 - WASD: move the player.
 - E / R / T: spawn a small / medium / large enemy at the mouse cursor, asleep until the player sees it.
-- G: freeze all enemies or let them go again (also a HUD checkbox).
+- G: freeze all enemies or let them go again (also the HUD checkbox "Gegner einfrieren (G)"): they neither walk, turn nor attack, but can still be hit and pushed (`enemy::Frozen`, run condition `enemy::active`).
 - F: spawn an item at the mouse cursor, cycling through the item types.
 - N: move the clock on by an hour (also a HUD button).
 - Left click on an item within reach: pick it up.
@@ -18,5 +18,3 @@ The HUD button "Gegner spawnen" spawns a small awake enemy out of sight, "Flowfi
 The HUD checkbox "Performance" (on by default) shows the frames per second, the frame time and the time of the physics in it, averaged over half a second. The measuring runs either way; the checkbox only decides whether the HUD shows it, which makes the HUD paint again twice a second.
 
 `PhysicsDebugPlugin` draws collider outlines. They start hidden; the HUD checkbox "Kollider" shows them.
-
-The HUD checkbox "Gegner einfrieren (G)" freezes all enemies (`enemy::Frozen`, run condition `enemy::active`): they neither walk, turn nor attack, but can still be hit and pushed.
