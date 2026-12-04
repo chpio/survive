@@ -5,13 +5,10 @@
 - Story-getrieben statt Vampire-Survivors-Wellen: Der Spieler erkundet eine größere Welt.
 - Gegner kommen vor allem aus Hinterhalten.
 
-## Story-Gerüst: Brunnen (später)
+## Story und Setting
 
-- Jedes Gebiet hat einen versiegten oder verfluchten Brunnen. Solange er inaktiv ist, gibt es dort
-  viele Gegner und Hinterhalte.
-- Aktivierung durch Verteidigen oder durch einen Gegenstand aus dem Gebiet.
-- Ein aktiver Brunnen heilt, dient als Speicherpunkt, und in seiner Nähe spawnen keine Gegner.
-- An jedem Brunnen gibt es ein Stück Story. Am Ende stehen die Quelle des Fluchs und ein Endgegner.
+Ausgearbeitet in [story.md](../story.md): eine Dystopie, in der Maschinen die Erde übernommen
+haben. Die Brunnen stammen nur aus dem Platzhalter-Tileset und gehören nicht zur Story.
 
 ## Spawnen
 
