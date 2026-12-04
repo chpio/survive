@@ -23,8 +23,7 @@ Sicht (`src/spawning/`). Director, feste Populationen und Wellen fehlen noch.
 
 ## Schlafen und Aufwachen
 
-Drei Radien um den Spieler, ineinander: Sichtweite (200 px), Flowfield-Radius (320 px) und
-Deaktivierungs-Radius (400 px).
+Drei Radien um den Spieler, ineinander: Sichtweite, Flowfield-Radius und Deaktivierungs-Radius.
 
 - Ein schlafender Gegner (`enemy::Asleep`) steht still, greift nicht an und zählt nicht fürs
   Flowfield. Getroffen und geschubst werden kann er.

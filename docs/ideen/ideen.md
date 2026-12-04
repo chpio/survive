@@ -75,6 +75,6 @@ Jeder Schritt baut auf dem vorherigen auf:
 3. Flowfield-Optimierung (umgesetzt)
 4. Items und Inventar (erste Version und Benutzen umgesetzt, offen: Gewicht als Masse)
 5. Truhen (umgesetzt) und Gebiets-Level
-6. Speichern
+6. Speicherpunkte und Speichern
 
 Grafik (Sprites, neues Tileset) und Licht laufen unabhängig nebenher.

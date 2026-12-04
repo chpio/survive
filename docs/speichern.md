@@ -4,13 +4,13 @@ Noch nicht umgesetzt. Baut auf der großen Welt auf ([welt.md](welt.md)).
 
 ## Ziel
 
-- Gespeichert wird nur an festen Speicherpunkten, also an den Brunnen, und beim Beenden. Beim Tod
-  wird der letzte Brunnen-Stand geladen.
+- Gespeichert wird nur an festen Speicherpunkten und beim Beenden. Beim Tod wird der Stand des
+  letzten Speicherpunkts geladen. Ob es Speicherpunkte gibt und was sie im Setting sind, ist offen.
 - Gespeichert wird nur, was vom Tiled-Stand abweicht: offene Truhen, ausgelöste Hinterhalte,
-  aktive Brunnen, getötete feste Gegner, Items am Boden, Spieler mit Inventar.
-- Abgelegte Items bleiben für immer liegen, auch über viele Brunnen hinweg. Deshalb wächst der
+  benutzte Speicherpunkte, getötete feste Gegner, Items am Boden, Spieler mit Inventar.
+- Abgelegte Items bleiben für immer liegen, auch über viele Speicherpunkte hinweg. Deshalb wächst der
   Speicherstand mit der Welt, und die Item-Zellen werden wie die Gruppen nur bei Bedarf gelesen.
-- Frühere Brunnen-Stände bleiben ladbar (siehe „Historie“).
+- Frühere Stände bleiben ladbar (siehe „Historie“).
 - Gegner werden nicht gespeichert. Sie verschwinden mit ihrer Karte (siehe [welt.md](welt.md)).
   Ausnahme sind feste Gegner, die in Tiled als Objekte stehen (Story, Spezialgegner): Von ihnen wird
   nur der Tod gespeichert, als `Removed` wie bei jedem anderen Objekt.
@@ -59,8 +59,8 @@ Der Zustand eines Objekts braucht einen Schlüssel, der Umbenennen, Verschieben 
   innerhalb einer Gruppe.
 - Das Skript sollte vor dem ersten Speicherstand kommen, den jemand behalten will. Objekte ohne
   Objekt-ID lassen sich nicht speichern.
-- Brunnen und Truhen müssen dafür Tile-Objekte werden. Der Brunnen ist bisher ein Tile mit
-  `type="well"` in einer Tile-Ebene und kann so keine Objekt-ID tragen.
+- Speicherpunkte müssen dafür Objekte sein, keine Tiles in einer Tile-Ebene wie bisher der
+  Brunnen (`type="well"`), sonst tragen sie keine Objekt-ID.
 
 ## Was gespeichert wird
 
@@ -126,7 +126,7 @@ struct DroppedItem {
   werden geändert, aber nur an einer Stelle im Code, so laufen sie nicht auseinander.
 - Beispiel Item aufheben: `ItemPickedUp` kommt rein, Zelle per `make_mut` holen, Item über seine ID
   entfernen, ins Inventar legen, im selben System die Entity despawnen.
-- Beispiel Brunnen: `used = true` im State, dann Sprite oder Komponente anpassen.
+- Beispiel Speicherpunkt: `used = true` im State, dann Sprite oder Komponente anpassen.
 
 Verworfen: ECS als Wahrheit.
 
@@ -208,7 +208,7 @@ Falls aufgeräumt werden soll: **Nur unveränderte Chunks dürfen raus.**
 - `Arc::ptr_eq(aktuell, gespeichert)`: Der Inhalt liegt schon auf der Platte. Aus **beiden** Ständen
   entfernen. Der Hash bleibt im Index, beim nächsten Laden wird die Datei neu gelesen.
 - Kein `ptr_eq`: Der Chunk ist geändert und noch nicht gespeichert. Er bleibt bis zum nächsten
-  Brunnen.
+  Speichern.
 - Chunks ohne Indexeintrag und ohne Änderung stehen ohnehin nicht in der Map.
 
 Zeitpunkt:
@@ -216,7 +216,7 @@ Zeitpunkt:
 - **Gruppe:** erst, wenn keine geladene Karte mehr Objekte der Gruppe enthält. Eine Karte kann
   Objekte aus mehreren Gruppen enthalten, weil verschobene Objekte ihre Gruppe behalten.
 - **Zelle:** erst, wenn keine geladene Karte die Zelle mehr berührt, wie für die Item-Entities.
-- **Nach dem Speichern am Brunnen:** Alle nicht geladenen Chunks sind jetzt unverändert und können
+- **Nach dem Speichern am Speicherpunkt:** Alle nicht geladenen Chunks sind jetzt unverändert und können
   raus.
 - Tod: Der aktuelle Stand wird durch den gespeicherten ersetzt. Entfernte Chunks fehlen in beiden.
   Das ist korrekt, sie werden bei Bedarf von der Platte nachgeladen.
@@ -255,7 +255,7 @@ saves/
   nach einem Absturz ein Item verdoppeln oder verlieren.
 - **Append-only:** Jedes Speichern erzeugt einen neuen Index (`save_0042.idx`). Bestehende Indizes
   werden nie überschrieben. Der neueste ist der aktuelle Stand.
-- Ergebnis: volle Historie, jeder frühere Brunnen bleibt ladbar. Der Ordner wächst pro Speichern nur
+- Ergebnis: volle Historie, jeder frühere Stand bleibt ladbar. Der Ordner wächst pro Speichern nur
   um die geänderten Chunks.
 
 ### Commit
@@ -328,26 +328,26 @@ vorladen, wenn der Spieler sich nähert.
 
 ## Wann gespeichert wird
 
-- **Am Brunnen:** Snapshot des aktuellen Stands an einen Task im `IoTaskPool`. Der schreibt die
+- **Am Speicherpunkt:** Snapshot des aktuellen Stands an einen Task im `IoTaskPool`. Der schreibt die
   geänderten Gruppen und Zellen und einen neuen Index, das Spiel läuft weiter. Danach wird der
   Snapshot zum gespeicherten Stand. Immer nur ein Speicher-Task gleichzeitig.
 - **Beim Beenden:** Commit in einen separaten `suspend`-Index.
   - Beim Start: `suspend`-Index laden und sofort löschen. Gruppen und Zellen, die er anders
     referenziert als der neueste Index, gelten als geändert.
-  - Beim nächsten Brunnen zeigt der neue Index auf die schon vorhandenen Dateien.
+  - Beim nächsten Speichern zeigt der neue Index auf die schon vorhandenen Dateien.
 - **Tod:** Den aktuellen Stand durch den gespeicherten ersetzen. Bekannte Chunks werden nicht von
-  der Platte gelesen. Bisher heilt `combat` den Spieler und entfernt alle Gegner; vorher den
-  TODO-Punkt umsetzen, dass `combat` ein `Died`-Event auslöst.
-- **Absturz/kill:** Der letzte Brunnen gilt.
+  der Platte gelesen. Bisher heilt `player::start_over_on_death` den Spieler und entfernt alle
+  Gegner.
+- **Absturz/kill:** Der letzte Speicherpunkt gilt.
 - Bevy: `WindowPlugin { close_when_requested: false, .. }`, `WindowCloseRequested` abfangen,
   speichern, dann `AppExit`. Gleiches für „Beenden“ im Menü.
 
 ## Historie
 
 Gehört zur ersten Version. Weil Indizes und Chunks unveränderlich sind und nie überschrieben werden,
-ist jeder frühere Brunnen-Stand noch vollständig auf der Platte.
+ist jeder frühere Stand noch vollständig auf der Platte.
 
-- Jeder Index enthält dazu den Brunnen (seine Objekt-ID), Datum und Spielzeit. Die Liste im Menü
+- Jeder Index enthält dazu den Speicherpunkt (seine Objekt-ID), Datum und Spielzeit. Die Liste im Menü
   liest nur die Indizes, keine Chunks.
 - Einen älteren Stand laden:
   1. Index lesen, aktuellen und gespeicherten Stand leeren, Index und globale Daten übernehmen.

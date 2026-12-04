@@ -38,8 +38,7 @@
   - den sichtbaren Ausschnitt, also die halbe Fenstergröße mal Zoom (`area` der Projektion),
   - das Flowfield-Fenster bis zum Rand seiner äußersten Zelle plus größte Clearance
     (`flowfield::REACH`, derzeit 340 px), sonst fehlen am Rand des Fensters Hindernisse,
-  - das Fenster der Sicht (`sight::REACH`, kleiner),
-  - später den Deaktivierungs-Radius.
+  - das Fenster der Sicht (`sight::REACH`, kleiner).
 - `world::update_streaming` setzt `TiledWorldStreaming` auf das Maximum aus diesen Werten, wenn es
   sich ändert, also mit Fenstergröße und Zoom.
 
@@ -136,4 +135,4 @@ sie durch die fehlenden Kollider.
   größerem Rechteck fürs Entladen.
 - **Kosten beim Spawnen:** Eine Karte zu spawnen trianguliert ihre Kollider im Hauptthread. Bei
   Rucklern Karten kleiner halten oder vorladen.
-- **Startpunkt:** Tiled-Objekt (z. B. `type="spawn"`) oder zuletzt benutzter Brunnen.
+- **Startpunkt:** Tiled-Objekt (z. B. `type="spawn"`) oder zuletzt benutzter Speicherpunkt.
