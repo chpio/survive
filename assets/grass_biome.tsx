@@ -188,7 +188,7 @@
    <object id="1" x="0" y="0" width="11" height="16"/>
   </objectgroup>
  </tile>
- <tile id="197" type="well">
+ <tile id="197">
   <objectgroup draworder="index" id="3">
    <object id="2" x="2.69565" y="2.52174" width="10.7175" height="11.9565">
     <ellipse/>

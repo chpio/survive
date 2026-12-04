@@ -59,8 +59,8 @@ Der Zustand eines Objekts braucht einen Schlüssel, der Umbenennen, Verschieben 
   innerhalb einer Gruppe.
 - Das Skript sollte vor dem ersten Speicherstand kommen, den jemand behalten will. Objekte ohne
   Objekt-ID lassen sich nicht speichern.
-- Speicherpunkte müssen dafür Objekte sein, keine Tiles in einer Tile-Ebene wie bisher der
-  Brunnen (`type="well"`), sonst tragen sie keine Objekt-ID.
+- Speicherpunkte müssen dafür Objekte sein, keine Tiles in einer Tile-Ebene, sonst tragen sie
+  keine Objekt-ID.
 
 ## Was gespeichert wird
 
@@ -87,7 +87,7 @@ struct GroupState {
 #[derive(Serialize, Deserialize, Clone)]
 enum ObjectState {
     Removed,
-    Well { used: bool },
+    SavePoint { used: bool },
     /// Trigger-Zone eines Hinterhalts
     Triggered,
 }

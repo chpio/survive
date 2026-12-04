@@ -64,7 +64,6 @@ fn main() {
             objects::enemy::swarm::Plugin,
             objects::enemy::swarm::values::Plugin,
             objects::player::Plugin,
-            objects::well::Plugin,
             objects::chest::Plugin,
         ))
         .add_plugins((
@@ -211,20 +210,14 @@ fn startup(mut commands: Commands, asset_server: Res<AssetServer>) {
                             .map(|tile| tile.user_type.as_str())
                             .filter(|t| !t.is_empty())
                     });
-                match user_type {
-                    Some("well") => {
-                        collider.insert((objects::well::Well, Sensor, CollisionEventsEnabled));
-                    }
-                    // the ambush is the object layer the zone is on
-                    Some("ambush_trigger") => {
-                        if let (Some(layer_entity), Some(layer)) = (event.layer_entity(), layer) {
-                            collider.insert((
-                                AmbushTrigger::from_layer(layer_entity, &layer.properties),
-                                Sensor,
-                            ));
-                        }
-                    }
-                    _ => {}
+                // the ambush is the object layer the zone is on
+                if user_type == Some("ambush_trigger")
+                    && let (Some(layer_entity), Some(layer)) = (event.layer_entity(), layer)
+                {
+                    collider.insert((
+                        AmbushTrigger::from_layer(layer_entity, &layer.properties),
+                        Sensor,
+                    ));
                 }
             },
         )
