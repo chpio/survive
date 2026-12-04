@@ -255,7 +255,7 @@ fn forward_input(
     for event in cursor_moved.read() {
         ui.cursor = event.position;
         let event = pointer_event(
-            BlitzPointerId::Mouse,
+            BlitzPointerId::MOUSE,
             css(ui.cursor),
             MouseEventButton::Main,
             ui.buttons,
@@ -266,7 +266,7 @@ fn forward_input(
     // ends the hover, otherwise an element left through the window's edge would stay hovered
     if cursor_left.read().count() > 0 {
         let event = pointer_event(
-            BlitzPointerId::Mouse,
+            BlitzPointerId::MOUSE,
             css(ui.cursor),
             MouseEventButton::Main,
             ui.buttons,
@@ -288,7 +288,7 @@ fn forward_input(
             ButtonState::Pressed => {
                 ui.buttons |= flag;
                 UiEvent::PointerDown(pointer_event(
-                    BlitzPointerId::Mouse,
+                    BlitzPointerId::MOUSE,
                     css(ui.cursor),
                     button,
                     ui.buttons,
@@ -297,7 +297,7 @@ fn forward_input(
             ButtonState::Released => {
                 ui.buttons -= flag;
                 UiEvent::PointerUp(pointer_event(
-                    BlitzPointerId::Mouse,
+                    BlitzPointerId::MOUSE,
                     css(ui.cursor),
                     button,
                     ui.buttons,
@@ -310,7 +310,7 @@ fn forward_input(
     // a finger (or a pen the system reports as touch) is a pointer that is only there while it
     // touches, pressing the main button
     for touch in touches.read() {
-        let id = BlitzPointerId::Finger(touch.id);
+        let id = BlitzPointerId::finger(touch.id);
         let event = match touch.phase {
             TouchPhase::Started => UiEvent::PointerDown(pointer_event(
                 id,

@@ -77,7 +77,7 @@ impl Hud {
             (MouseEventButton::Main, MouseEventButtons::Primary)
         };
         self.doc.handle_ui_event(event(BlitzPointerEvent {
-            id: BlitzPointerId::Mouse,
+            id: BlitzPointerId::MOUSE,
             is_primary: true,
             coords: PointerCoords {
                 page_x: at.x,
