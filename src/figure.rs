@@ -226,7 +226,6 @@ fn read_part(
 }
 
 /// A loaded figure, ready to be spawned with [`FigureRoot`].
-/// A loaded figure, ready to be spawned with [`FigureRoot`].
 #[derive(Asset, TypePath, Debug)]
 pub struct Figure {
     nodes: Vec<NodeData>,
@@ -513,7 +512,7 @@ fn update(
                 if instance.tag != tag {
                     instance.tag = tag;
                     for &part in &instance.parts {
-                        commands.entity(part).insert(MeshTag::new(tag));
+                        commands.entity(part).try_insert(MeshTag::new(tag));
                     }
                 }
                 continue;
@@ -524,10 +523,12 @@ fn update(
                     continue;
                 };
                 instance.animation = animation.to_owned();
-                commands.entity(root).insert(new_player(clip, 0., control));
+                commands
+                    .entity(root)
+                    .try_insert(new_player(clip, 0., control));
                 continue;
             }
-            commands.entity(instance.top).despawn();
+            commands.entity(instance.top).try_despawn();
         }
 
         let Some(clip) = figure.clip(animation, direction) else {
@@ -584,7 +585,7 @@ fn update(
             }
             parts.push(part.id());
         }
-        commands.entity(root).insert((
+        commands.entity(root).try_insert((
             Instance {
                 direction,
                 animation: animation.to_owned(),
@@ -620,8 +621,8 @@ fn rebuild_changed(
         };
         for (root, FigureRoot(handle), instance) in &roots {
             if handle.id() == *id {
-                commands.entity(instance.top).despawn();
-                commands.entity(root).remove::<Instance>();
+                commands.entity(instance.top).try_despawn();
+                commands.entity(root).try_remove::<Instance>();
             }
         }
     }

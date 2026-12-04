@@ -469,7 +469,9 @@ fn sync_state(
             keyboard_input.clear_just_pressed(KeyCode::Escape);
         }
     }
-    if keyboard_input.just_pressed(KeyCode::Tab) {
+    // while the menu pauses the game, the keys of the inventory and the hotbar do nothing
+    let paused = *menu.get() == Menu::Open;
+    if !paused && keyboard_input.just_pressed(KeyCode::Tab) {
         ui.show_inventory = !ui.show_inventory;
     }
     let (mut clicks, mut drops) = (Vec::new(), Vec::new());
@@ -615,7 +617,7 @@ fn sync_state(
         // under the pointer down on it (like in Minecraft), or else the selected one. Items are
         // only used there with a right click.
         for (slot, key) in SLOT_KEYS.into_iter().enumerate() {
-            if !keyboard_input.just_pressed(key) {
+            if paused || !keyboard_input.just_pressed(key) {
                 continue;
             }
             if !ui.show_inventory {

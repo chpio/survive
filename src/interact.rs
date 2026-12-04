@@ -229,7 +229,7 @@ fn update_outlines(
             }
         }
         let Some(in_reach) = wanted else {
-            commands.entity(entity).remove::<Outline>();
+            commands.entity(entity).try_remove::<Outline>();
             continue;
         };
 
@@ -270,7 +270,7 @@ fn update_outlines(
             }
             outline_meshes.push(child.id());
         }
-        commands.entity(entity).insert(Outline {
+        commands.entity(entity).try_insert(Outline {
             in_reach,
             meshes: outline_meshes,
         });

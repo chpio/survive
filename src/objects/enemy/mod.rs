@@ -239,10 +239,10 @@ pub fn wake_and_sleep(
         let position = transform.translation.xy();
         if asleep {
             if sight.sees(position, enemy.radius) {
-                commands.entity(entity).remove::<Asleep>();
+                commands.entity(entity).try_remove::<Asleep>();
             }
         } else if position.distance_squared(player) > DEACTIVATION_RADIUS.powi(2) {
-            commands.entity(entity).insert(Asleep);
+            commands.entity(entity).try_insert(Asleep);
             desired.set_if_neq(DesiredVelocity(Vec2::ZERO));
         }
     }
@@ -409,7 +409,7 @@ pub fn despawn_outside_maps(
             .iter()
             .any(|map| map.0.inflate(UNLOAD_MARGIN).contains(position))
         {
-            commands.entity(entity).despawn();
+            commands.entity(entity).try_despawn();
         }
     }
 }
